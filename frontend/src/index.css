@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 30% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 14%;
+
+    --primary: 222 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 222 90% 68%;
+
+    --secondary: 220 16% 96%;
+    --secondary-foreground: 222 30% 20%;
+
+    --muted: 220 16% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 220 16% 95%;
+    --accent-foreground: 222 30% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 40%;
+    --warning: 38 92% 50%;
+
+    --border: 220 14% 92%;
+    --input: 220 14% 92%;
+    --ring: 222 80% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 222 30% 10%;
+    --sidebar-foreground: 220 15% 88%;
+    --sidebar-primary: 222 85% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 25% 16%;
+    --sidebar-accent-foreground: 220 15% 95%;
+    --sidebar-border: 222 20% 18%;
+    --sidebar-ring: 222 85% 62%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(222 80% 55%), hsl(222 90% 68%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(222 30% 10%), hsl(222 35% 7%));
+    --gradient-card: linear-gradient(135deg, hsl(222 89% 55% / 0.04), hsl(222 95% 70% / 0.08));
+    --shadow-soft: 0 4px 20px -4px hsl(222 60% 40% / 0.08);
+    --shadow-elevated: 0 10px 40px -10px hsl(222 60% 40% / 0.18);
+    --shadow-glow: 0 0 40px hsl(222 95% 70% / 0.35);
+  }
+
+  .dark {
+    --background: 222 30% 8%;
+    --foreground: 220 20% 95%;
+
+    --card: 222 28% 12%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 222 28% 12%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 222 95% 65%;
+    --primary-foreground: 222 30% 8%;
+    --primary-glow: 222 95% 75%;
+
+    --secondary: 222 25% 18%;
+    --secondary-foreground: 220 20% 95%;
+
+    --muted: 222 25% 16%;
+    --muted-foreground: 220 12% 65%;
+
+    --accent: 222 60% 22%;
+    --accent-foreground: 222 95% 80%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 65% 50%;
+    --warning: 38 95% 60%;
+
+    --border: 222 20% 20%;
+    --input: 222 20% 20%;
+    --ring: 222 95% 65%;
+
+    --sidebar-background: 222 35% 10%;
+    --sidebar-foreground: 220 20% 92%;
+    --sidebar-primary: 222 95% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 30% 16%;
+    --sidebar-accent-foreground: 220 20% 95%;
+    --sidebar-border: 222 25% 18%;
+    --sidebar-ring: 222 95% 65%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(222 95% 65%), hsl(222 95% 75%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(222 35% 10%), hsl(228 35% 8%));
+    --gradient-card: linear-gradient(135deg, hsl(222 95% 65% / 0.06), hsl(222 95% 75% / 0.1));
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.4);
+    --shadow-elevated: 0 10px 40px -10px hsl(0 0% 0% / 0.6);
+    --shadow-glow: 0 0 40px hsl(222 95% 65% / 0.3);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-sidebar { background: var(--gradient-sidebar); }
+  .gradient-card { background: var(--gradient-card); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .text-balance { text-wrap: balance; }
+
+  .reference-report-page {
+    background: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-size: 0.875rem;
+  }
+
+  .reference-report-page h1 {
+    color: hsl(var(--foreground)) !important;
+    font-size: 2.25rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.1 !important;
+  }
+
+  .reference-report-page label {
+    color: hsl(var(--muted-foreground)) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    line-height: 1rem !important;
+    text-transform: uppercase;
+  }
+
+  .reference-report-page select,
+  .reference-report-page input {
+    color: hsl(var(--foreground)) !important;
+    font-size: 0.875rem !important;
+  }
+
+  .reference-report-page table {
+    color: hsl(var(--foreground));
+    font-size: 0.875rem !important;
+  }
+
+  .reference-report-page th,
+  .reference-report-page td {
+    line-height: 1.45;
+  }
+
+  .reference-report-page .report-link,
+  .reference-report-page .report-positive {
+    color: hsl(var(--primary)) !important;
+  }
+
+  .reference-report-page .report-negative {
+    color: hsl(var(--destructive)) !important;
+  }
+
+  .reference-report-page .bg-white {
+    background-color: hsl(var(--card)) !important;
+  }
+
+  .reference-report-page .text-\[\#071323\],
+  .reference-report-page .text-\[\#334155\] {
+    color: hsl(var(--foreground)) !important;
+  }
+
+  .reference-report-page .text-\[\#006dff\] {
+    color: hsl(var(--primary)) !important;
+  }
+
+  .reference-report-page .text-\[\#ff1f35\],
+  .reference-report-page .text-\[\#ff2430\] {
+    color: hsl(var(--destructive)) !important;
+  }
+
+  .reference-report-page .border-\[\#d7dde3\],
+  .reference-report-page .border-\[\#d9dee3\],
+  .reference-report-page .border-\[\#cbd3dc\] {
+    border-color: hsl(var(--border)) !important;
+  }
+}
